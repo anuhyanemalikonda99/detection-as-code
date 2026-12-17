@@ -1,0 +1,38 @@
+[
+  {
+    "synthetic": true,
+    "description": "Opening a Control Panel page",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\rundll32.exe",
+      "CommandLine": "rundll32.exe shell32.dll,Control_RunDLL desk.cpl",
+      "ParentImage": "C:\\Windows\\explorer.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "Printer dialog",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\rundll32.exe",
+      "CommandLine": "rundll32.exe printui.dll,PrintUIEntry /il",
+      "ParentImage": "C:\\Windows\\explorer.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "Windows Installer custom action",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\rundll32.exe",
+      "CommandLine": "rundll32.exe \"C:\\Users\\testuser\\AppData\\Local\\Temp\\MSI1A2B.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_100 2 Setup!Actions.Run",
+      "ParentImage": "C:\\Windows\\System32\\msiexec.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  }
+]

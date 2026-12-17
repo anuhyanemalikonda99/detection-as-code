@@ -1,0 +1,38 @@
+[
+  {
+    "synthetic": true,
+    "description": "Task that runs PowerShell at logon",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\schtasks.exe",
+      "CommandLine": "schtasks.exe /create /tn Updater /tr \"powershell.exe -File C:\\Temp\\a.ps1\" /sc onlogon",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "Task that runs a program from the Public folder",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\schtasks.exe",
+      "CommandLine": "schtasks /Create /SC DAILY /TN Sync /TR C:\\Users\\Public\\sync.exe",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "Dash style flag",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\schtasks.exe",
+      "CommandLine": "schtasks -create -tn T1 -tr C:\\Windows\\System32\\cmd.exe -sc once -st 20:10",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  }
+]

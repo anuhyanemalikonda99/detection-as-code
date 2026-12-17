@@ -1,0 +1,50 @@
+[
+  {
+    "synthetic": true,
+    "description": "Listing domain administrators",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\net.exe",
+      "CommandLine": "net group \"Domain Admins\" /domain",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "Listing local users",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\net.exe",
+      "CommandLine": "net user",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "Listing all whoami details",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\whoami.exe",
+      "CommandLine": "whoami /all",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "net1.exe started directly",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\net1.exe",
+      "CommandLine": "net1 localgroup administrators",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  }
+]

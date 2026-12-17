@@ -1,0 +1,26 @@
+[
+  {
+    "synthetic": true,
+    "description": "Clearing the System log with the short option",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\wevtutil.exe",
+      "CommandLine": "wevtutil cl System",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "Clearing the Security log with the long option",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\wevtutil.exe",
+      "CommandLine": "wevtutil.exe clear-log Security",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  }
+]

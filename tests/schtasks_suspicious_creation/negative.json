@@ -1,0 +1,38 @@
+[
+  {
+    "synthetic": true,
+    "description": "Task for an installed backup program",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\schtasks.exe",
+      "CommandLine": "schtasks.exe /create /tn Backup /tr \"C:\\Program Files\\Backup\\backup.exe\" /sc daily",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "Listing existing tasks",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\schtasks.exe",
+      "CommandLine": "schtasks.exe /query /fo LIST /v",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "Running an existing task with powershell in its name",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\schtasks.exe",
+      "CommandLine": "schtasks.exe /run /tn \\Maintenance\\powershell-cleanup",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  }
+]

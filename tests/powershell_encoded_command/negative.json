@@ -1,0 +1,50 @@
+[
+  {
+    "synthetic": true,
+    "description": "Script started with -ExecutionPolicy",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "CommandLine": "powershell.exe -ExecutionPolicy Bypass -File C:\\Scripts\\backup.ps1",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "Plain command with -ErrorAction",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "CommandLine": "powershell.exe -Command Get-Service -ErrorAction SilentlyContinue",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "UTF8 -Encoding parameter with a long file name",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "CommandLine": "powershell.exe Get-Content -Encoding UTF8 averyveryverylongfilename",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "Encoded text passed to another program",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\notepad.exe",
+      "CommandLine": "notepad.exe -enc VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAnAHMAeQBuAHQAaABlAHQAaQBjACAAdABlAHMAdAAnAA==",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  }
+]

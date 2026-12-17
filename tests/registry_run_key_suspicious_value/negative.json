@@ -1,0 +1,41 @@
+[
+  {
+    "synthetic": true,
+    "description": "OneDrive starting at logon",
+    "event": {
+      "EventID": 13,
+      "EventType": "SetValue",
+      "Image": "C:\\Windows\\regedit.exe",
+      "TargetObject": "HKU\\S-1-5-21-1000\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\OneDrive",
+      "Details": "\"C:\\Users\\testuser\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe\" /background",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "Installed program starting at logon",
+    "event": {
+      "EventID": 13,
+      "EventType": "SetValue",
+      "Image": "C:\\Windows\\regedit.exe",
+      "TargetObject": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\SecurityHealth",
+      "Details": "%windir%\\system32\\SecurityHealthSystray.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "Recent commands in the Run dialog",
+    "event": {
+      "EventID": 13,
+      "EventType": "SetValue",
+      "Image": "C:\\Windows\\explorer.exe",
+      "TargetObject": "HKU\\S-1-5-21-1000\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RunMRU\\a",
+      "Details": "powershell\\1",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  }
+]

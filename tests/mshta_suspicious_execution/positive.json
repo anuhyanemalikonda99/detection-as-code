@@ -1,0 +1,38 @@
+[
+  {
+    "synthetic": true,
+    "description": "HTA opened from a URL",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\mshta.exe",
+      "CommandLine": "mshta.exe https://example.com/page.hta",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "Inline VBScript",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\mshta.exe",
+      "CommandLine": "mshta vbscript:Execute(\"MsgBox(1):close\")",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "Inline JavaScript",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\mshta.exe",
+      "CommandLine": "mshta.exe javascript:alert('synthetic');close();",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  }
+]

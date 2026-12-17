@@ -1,0 +1,38 @@
+[
+  {
+    "synthetic": true,
+    "description": "Service for an installed program",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\sc.exe",
+      "CommandLine": "sc.exe create VendorSvc binPath= \"C:\\Program Files\\Vendor\\svc.exe\" start= auto",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "Checking a service",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\sc.exe",
+      "CommandLine": "sc.exe query Spooler",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "Changing the path of an existing service",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\sc.exe",
+      "CommandLine": "sc.exe config VendorSvc binPath= C:\\Users\\Public\\svc.exe",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  }
+]

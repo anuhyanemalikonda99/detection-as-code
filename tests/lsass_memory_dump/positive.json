@@ -1,0 +1,38 @@
+[
+  {
+    "synthetic": true,
+    "description": "ProcDump dumping LSASS by name",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Tools\\procdump64.exe",
+      "CommandLine": "procdump64.exe -accepteula -ma lsass.exe C:\\Temp\\out.dmp",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "Comsvcs MiniDump called by name",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\rundll32.exe",
+      "CommandLine": "rundll32.exe C:\\Windows\\System32\\comsvcs.dll, MiniDump 640 C:\\Temp\\out.dmp full",
+      "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "Comsvcs MiniDump called by export number",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\rundll32.exe",
+      "CommandLine": "rundll32.exe C:\\Windows\\System32\\comsvcs.dll, #24 640 C:\\Temp\\out.dmp full",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  }
+]

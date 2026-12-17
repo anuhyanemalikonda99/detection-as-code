@@ -1,0 +1,26 @@
+[
+  {
+    "synthetic": true,
+    "description": "One-line download job",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\bitsadmin.exe",
+      "CommandLine": "bitsadmin.exe /transfer job1 /download /priority normal https://example.com/a.txt C:\\Temp\\a.txt",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "File added to an existing job",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\bitsadmin.exe",
+      "CommandLine": "bitsadmin /addfile job1 http://example.com/a.txt C:\\Temp\\a.txt",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  }
+]

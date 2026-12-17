@@ -1,0 +1,38 @@
+[
+  {
+    "synthetic": true,
+    "description": "ProcDump used on another application",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Tools\\procdump64.exe",
+      "CommandLine": "procdump64.exe -ma notepad.exe C:\\Temp\\notepad.dmp",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "Listing the LSASS process without dumping it",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\tasklist.exe",
+      "CommandLine": "tasklist.exe /fi \"imagename eq lsass.exe\"",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "Registering comsvcs.dll without a dump",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\regsvr32.exe",
+      "CommandLine": "regsvr32.exe /s C:\\Windows\\System32\\comsvcs.dll",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  }
+]

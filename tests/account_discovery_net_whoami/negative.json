@@ -1,0 +1,50 @@
+[
+  {
+    "synthetic": true,
+    "description": "Mapping a network drive with a user name",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\net.exe",
+      "CommandLine": "net use Z: \\\\fileserver\\share /user:LAB\\testuser",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "Help desk creating an account",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\net.exe",
+      "CommandLine": "net user newstarter /add",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "Plain whoami",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\whoami.exe",
+      "CommandLine": "whoami",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "Second event caused by net.exe starting net1.exe",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\net1.exe",
+      "CommandLine": "C:\\Windows\\system32\\net1 user",
+      "ParentImage": "C:\\Windows\\System32\\net.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  }
+]

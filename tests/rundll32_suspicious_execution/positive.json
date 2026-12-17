@@ -1,0 +1,38 @@
+[
+  {
+    "synthetic": true,
+    "description": "Inline JavaScript",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\rundll32.exe",
+      "CommandLine": "rundll32.exe javascript:\"\\..\\mshtml,RunHTMLApplication \";alert(1)",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "DLL loaded from the Public folder",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\rundll32.exe",
+      "CommandLine": "rundll32.exe C:\\Users\\Public\\test.dll,Start",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "DLL loaded from the user Temp folder",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\rundll32.exe",
+      "CommandLine": "rundll32.exe C:\\Users\\testuser\\AppData\\Local\\Temp\\a.dll,Run",
+      "ParentImage": "C:\\Windows\\explorer.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  }
+]

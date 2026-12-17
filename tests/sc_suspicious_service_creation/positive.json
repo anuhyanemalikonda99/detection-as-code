@@ -1,0 +1,26 @@
+[
+  {
+    "synthetic": true,
+    "description": "Service that runs cmd.exe",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\sc.exe",
+      "CommandLine": "sc.exe create TestSvc binPath= \"cmd.exe /c echo test\" start= auto",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "Service program in the Public folder",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\sc.exe",
+      "CommandLine": "sc create TestSvc binPath= C:\\Users\\Public\\svc.exe",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "User": "LAB\\testuser",
+      "Computer": "lab-win10"
+    }
+  }
+]
