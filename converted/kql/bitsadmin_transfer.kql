@@ -1,0 +1,2 @@
+imProcessCreate
+| where TargetProcessName endswith "\\bitsadmin.exe" and (TargetProcessCommandLine contains " /transfer" or TargetProcessCommandLine contains " -transfer" or TargetProcessCommandLine contains " /addfile" or TargetProcessCommandLine contains " -addfile") and (TargetProcessCommandLine contains "http://" or TargetProcessCommandLine contains "https://")

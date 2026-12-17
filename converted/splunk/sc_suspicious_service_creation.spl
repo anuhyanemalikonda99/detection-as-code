@@ -1,0 +1,1 @@
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 Image="*\\sc.exe" CommandLine="* create *" CommandLine="*binPath*" CommandLine IN ("*powershell*", "*pwsh*", "*cmd.exe*", "*cmd /c*", "*%COMSPEC%*", "*mshta*", "*rundll32*", "*\\Users\\Public\\*", "*\\AppData\\*", "*\\Windows\\Temp\\*", "*\\Downloads\\*")

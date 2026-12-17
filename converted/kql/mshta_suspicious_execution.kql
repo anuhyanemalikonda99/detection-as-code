@@ -1,0 +1,2 @@
+imProcessCreate
+| where TargetProcessName endswith "\\mshta.exe" and (TargetProcessCommandLine contains "http://" or TargetProcessCommandLine contains "https://" or TargetProcessCommandLine contains "javascript:" or TargetProcessCommandLine contains "vbscript:")

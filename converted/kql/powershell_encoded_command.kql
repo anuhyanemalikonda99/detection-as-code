@@ -1,0 +1,2 @@
+imProcessCreate
+| where (TargetProcessName endswith "\\powershell.exe" or TargetProcessName endswith "\\pwsh.exe") and TargetProcessCommandLine matches regex "(?i)\\s[-/]e[ncodema]{0,13}\\s+[a-z0-9+/]{20,}"

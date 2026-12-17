@@ -1,0 +1,1 @@
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 (Image IN ("*\\procdump.exe", "*\\procdump64.exe", "*\\procdump64a.exe") CommandLine="*lsass*") OR (CommandLine="*comsvcs*" CommandLine IN ("*MiniDump*", "*#24*", "*#+24*"))

@@ -1,0 +1,1 @@
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 Image="*\\rundll32.exe" CommandLine IN ("*javascript:*", "*vbscript:*", "*RunHTMLApplication*", "*\\Users\\Public\\*", "*\\AppData\\Local\\Temp\\*", "*\\Windows\\Temp\\*", "*\\Downloads\\*") NOT (ParentImage="*\\msiexec.exe" CommandLine="*zzzzInvokeManagedCustomActionOutOfProc*")

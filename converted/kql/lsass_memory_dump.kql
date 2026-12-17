@@ -1,0 +1,2 @@
+imProcessCreate
+| where ((TargetProcessName endswith "\\procdump.exe" or TargetProcessName endswith "\\procdump64.exe" or TargetProcessName endswith "\\procdump64a.exe") and TargetProcessCommandLine contains "lsass") or (TargetProcessCommandLine contains "comsvcs" and (TargetProcessCommandLine contains "MiniDump" or TargetProcessCommandLine contains "#24" or TargetProcessCommandLine contains "#+24"))
