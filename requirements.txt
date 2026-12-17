@@ -1,0 +1,15 @@
+# Pinned on purpose: the Sentinel/Kusto backend (1.0.1) only supports pySigma 1.x,
+# while the newest sigma-cli and Splunk backend need pySigma 2.x.
+# These versions are the newest set that works together.
+sigma-cli==3.1.0
+
+# Sigma plugins (installed here rather than with "sigma plugin install",
+# so that local runs and CI always use the same versions)
+pysigma-backend-splunk==2.1.0
+pysigma-backend-kusto==1.0.1
+pysigma-backend-sqlite==2.0.0
+pysigma-pipeline-sysmon==2.0.0
+
+# Tests and YAML parsing
+pytest==9.2.0
+pyyaml==6.0.5

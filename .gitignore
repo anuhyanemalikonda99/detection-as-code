@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environment
+.venv/
+
+# pytest report, regenerated on every run
+test-results.xml
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local secrets and Claude Code personal settings
+.env
+.claude/settings.local.json
