@@ -71,6 +71,11 @@ The first `sigma check` downloads the ATT&CK data, so it needs internet access.
 
 **How the tests work.** pySigma's SQLite backend turns each rule into a SQL query, which runs against the sample events in an in-memory database. This tests the rule's logic without a SIEM, locally and in CI.
 
+**Does the pipeline catch mistakes?** Two were pushed to a temporary branch to find out:
+
+- [Run 1](https://github.com/anuhyanemalikonda99/detection-as-code/actions/runs/50113148584): a rule with an invalid condition was stopped by `sigma check`.
+- [Run 2](https://github.com/anuhyanemalikonda99/detection-as-code/actions/runs/50113280236): a valid rule with a one-character typo (`c1` instead of `cl`) passed validation and conversion, but pytest failed and named the rule and event.
+
 ## Limitations and what it missed
 
 - **Lab data only.** Nothing here has been tested on a production network.
@@ -87,8 +92,8 @@ The first `sigma check` downloads the ATT&CK data, so it needs internet access.
 
 ## Screenshots and demo
 
-- Passing CI run: TODO
-- Failing CI run caused by a broken rule: TODO
+- Passing CI run: TODO screenshot
+- Failing CI run caused by a broken rule: TODO screenshot
 - ATT&CK Navigator map: TODO
 - Splunk search finding a simulated attack: TODO
 - Demo video: TODO
