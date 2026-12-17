@@ -1,0 +1,51 @@
+# Runs on every push and pull request. If any step fails, the run turns red
+# and the later steps do not run.
+name: CI
+
+on: [push, pull_request]
+
+# The workflow only needs to read the code
+permissions:
+  contents: read
+
+jobs:
+  detections:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate rules
+        run: sigma check --fail-on-error --fail-on-issues detections
+
+      - name: Convert rules to SPL and KQL
+        run: python scripts/convert_all.py
+
+      - name: Test rules against sample events
+        run: pytest -v --junitxml=test-results.xml
+
+      - name: Build ATT&CK coverage
+        run: python scripts/build_coverage.py
+
+      - name: Upload converted queries
+        uses: actions/upload-artifact@v7
+        with:
+          name: converted-queries
+          path: converted/
+          if-no-files-found: error
+
+      - name: Upload coverage files
+        uses: actions/upload-artifact@v7
+        with:
+          name: attack-coverage
+          path: coverage/
+          if-no-files-found: error
