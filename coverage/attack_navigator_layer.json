@@ -1,0 +1,116 @@
+{
+  "name": "detection-as-code coverage",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Techniques with at least one Sigma rule in this repository. The score is the number of rules, not a measure of detection quality.",
+  "layout": {
+    "layout": "side",
+    "showID": true,
+    "showName": true,
+    "expandedSubtechniques": "annotated"
+  },
+  "techniques": [
+    {
+      "techniqueID": "T1003.001",
+      "score": 1,
+      "comment": "LSASS Memory Dump via ProcDump or Comsvcs (lsass_memory_dump)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1021.002",
+      "score": 1,
+      "comment": "Remote Service Control With Sc.exe (sc_remote_service_execution)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1033",
+      "score": 1,
+      "comment": "Account Discovery With Net or Whoami (account_discovery_net_whoami)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1053.005",
+      "score": 1,
+      "comment": "Scheduled Task Created With Suspicious Command (schtasks_suspicious_creation)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1059.001",
+      "score": 1,
+      "comment": "PowerShell Encoded Command Execution (powershell_encoded_command)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1087.001",
+      "score": 1,
+      "comment": "Account Discovery With Net or Whoami (account_discovery_net_whoami)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1087.002",
+      "score": 1,
+      "comment": "Account Discovery With Net or Whoami (account_discovery_net_whoami)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1105",
+      "score": 1,
+      "comment": "File Download With Certutil (certutil_download)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1197",
+      "score": 1,
+      "comment": "File Transfer With Bitsadmin (bitsadmin_transfer)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1218.005",
+      "score": 1,
+      "comment": "Mshta Running Remote or Inline Script (mshta_suspicious_execution)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1218.011",
+      "score": 1,
+      "comment": "Suspicious Rundll32 Execution (rundll32_suspicious_execution)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1543.003",
+      "score": 1,
+      "comment": "Service Created With Suspicious Binary Path (sc_suspicious_service_creation)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1547.001",
+      "score": 1,
+      "comment": "Suspicious Value Written to Run Key (registry_run_key_suspicious_value)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1569.002",
+      "score": 1,
+      "comment": "Remote Service Control With Sc.exe (sc_remote_service_execution)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1685.005",
+      "score": 1,
+      "comment": "Windows Event Log Cleared With Wevtutil (wevtutil_clear_event_log)",
+      "enabled": true
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#c6dbef",
+      "#2171b5"
+    ],
+    "minValue": 0,
+    "maxValue": 2
+  }
+}
