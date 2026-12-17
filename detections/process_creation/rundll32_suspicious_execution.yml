@@ -1,0 +1,37 @@
+title: Suspicious Rundll32 Execution
+id: 8165d7e2-fdf2-43e4-993f-65ab8bd54a2f
+status: experimental
+description: |
+  Detects rundll32.exe running inline script code or loading a file from a folder that normal
+  users can write to. Both hide attacker code behind a trusted Windows binary.
+references:
+  - https://attack.mitre.org/techniques/T1218/011/
+  - https://lolbas-project.github.io/lolbas/Binaries/Rundll32/
+author: Anuhya Nemalikonda
+date: 2026-12-17
+tags:
+  - attack.stealth
+  - attack.t1218.011
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|endswith: '\rundll32.exe'
+  selection_behaviour:
+    CommandLine|contains:
+      - 'javascript:'
+      - 'vbscript:'
+      - 'RunHTMLApplication'
+      - '\Users\Public\'
+      - '\AppData\Local\Temp\'
+      - '\Windows\Temp\'
+      - '\Downloads\'
+  # Windows Installer unpacks custom actions to Temp and runs them with rundll32
+  filter_msi_custom_action:
+    ParentImage|endswith: '\msiexec.exe'
+    CommandLine|contains: 'zzzzInvokeManagedCustomActionOutOfProc'
+  condition: all of selection_* and not filter_msi_custom_action
+falsepositives:
+  - Software installers that unpack a DLL to a temporary folder and run it
+level: high

@@ -1,0 +1,33 @@
+title: File Download With Certutil
+id: c6bba2ab-330d-49a6-b264-8bea6398b1bf
+status: experimental
+description: |
+  Detects certutil.exe used with a URL and an option that can fetch remote files. Certutil is a
+  certificate tool, and attackers use it to download files with a trusted Windows binary.
+references:
+  - https://attack.mitre.org/techniques/T1105/
+  - https://lolbas-project.github.io/lolbas/Binaries/Certutil/
+author: Anuhya Nemalikonda
+date: 2026-12-17
+tags:
+  - attack.command-and-control
+  - attack.t1105
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|endswith: '\certutil.exe'
+  selection_option:
+    CommandLine|contains:
+      - 'urlcache'
+      - 'verifyctl'
+  selection_url:
+    CommandLine|contains:
+      - 'http://'
+      - 'https://'
+      - 'ftp://'
+  condition: all of selection_*
+falsepositives:
+  - Administrators testing certificate revocation list downloads from a URL
+level: high

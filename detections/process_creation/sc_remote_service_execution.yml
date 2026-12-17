@@ -1,0 +1,34 @@
+title: Remote Service Control With Sc.exe
+id: aa3ac3b0-cb6e-405a-8896-74280192f400
+status: experimental
+description: |
+  Detects sc.exe creating, changing or starting a service on another computer, given as \\host.
+  Attackers with valid credentials use this to run commands and move between systems.
+references:
+  - https://attack.mitre.org/techniques/T1569/002/
+  - https://attack.mitre.org/techniques/T1021/002/
+author: Anuhya Nemalikonda
+date: 2026-12-17
+tags:
+  - attack.execution
+  - attack.lateral-movement
+  - attack.t1569.002
+  - attack.t1021.002
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  # In Sigma a backslash is written twice, so this means: space, then two backslashes
+  selection_remote:
+    Image|endswith: '\sc.exe'
+    CommandLine|contains: ' \\\\'
+  selection_action:
+    CommandLine|contains:
+      - ' create '
+      - ' config '
+      - ' start '
+  condition: all of selection_*
+falsepositives:
+  - Administrators and deployment tools managing services on remote servers
+  - Local services whose program is stored on a network share
+level: medium

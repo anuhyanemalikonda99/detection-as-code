@@ -1,0 +1,30 @@
+title: PowerShell Encoded Command Execution
+id: a71e92d5-4ca8-45fe-89ec-c1434bdde556
+status: experimental
+description: |
+  Detects PowerShell started with an encoded command flag followed by a long Base64 string.
+  Attackers encode commands to hide their content from people and simple keyword searches.
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+author: Anuhya Nemalikonda
+date: 2026-12-17
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  # PowerShell accepts any shortened form of -EncodedCommand (-e, -enc, -encod ...).
+  # Requiring 20+ Base64 characters avoids matching flags such as -ExecutionPolicy Bypass.
+  selection_encoded:
+    CommandLine|re: '(?i)\s[-/]e[ncodema]{0,13}\s+[a-z0-9+/]{20,}'
+  condition: all of selection_*
+falsepositives:
+  - Management and deployment tools that pass scripts to PowerShell in encoded form
+  - Administrator scripts that use -EncodedCommand to avoid quoting problems
+level: medium

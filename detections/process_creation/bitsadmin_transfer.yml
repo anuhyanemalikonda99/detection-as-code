@@ -1,0 +1,36 @@
+title: File Transfer With Bitsadmin
+id: 7716ed70-1276-4ebd-8c94-98210e1d9cd6
+status: experimental
+description: |
+  Detects bitsadmin.exe creating a transfer that uses a URL. Attackers use BITS jobs to download
+  files in the background through a trusted Windows service.
+references:
+  - https://attack.mitre.org/techniques/T1197/
+  - https://lolbas-project.github.io/lolbas/Binaries/Bitsadmin/
+author: Anuhya Nemalikonda
+date: 2026-12-17
+tags:
+  - attack.stealth
+  - attack.persistence
+  - attack.execution
+  - attack.t1197
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|endswith: '\bitsadmin.exe'
+  selection_action:
+    CommandLine|contains:
+      - ' /transfer'
+      - ' -transfer'
+      - ' /addfile'
+      - ' -addfile'
+  selection_url:
+    CommandLine|contains:
+      - 'http://'
+      - 'https://'
+  condition: all of selection_*
+falsepositives:
+  - Older administrator scripts and software updaters that still use bitsadmin
+level: medium

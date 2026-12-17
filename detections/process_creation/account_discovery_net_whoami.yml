@@ -1,0 +1,56 @@
+title: Account Discovery With Net or Whoami
+id: b2939d0e-88e0-44b2-a9ba-0eba97ac1937
+status: experimental
+description: |
+  Detects net.exe listing users, groups or password policy, and whoami.exe listing privileges or
+  group membership. These commands are often run by hand soon after an attacker gains access.
+references:
+  - https://attack.mitre.org/techniques/T1087/
+  - https://attack.mitre.org/techniques/T1033/
+author: Anuhya Nemalikonda
+date: 2026-12-17
+tags:
+  - attack.discovery
+  - attack.t1087.001
+  - attack.t1087.002
+  - attack.t1033
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_net:
+    Image|endswith:
+      - '\net.exe'
+      - '\net1.exe'
+    CommandLine|contains:
+      - ' user'
+      - ' group'
+      - ' localgroup'
+      - ' accounts'
+  selection_whoami:
+    Image|endswith: '\whoami.exe'
+    CommandLine|contains:
+      - ' /all'
+      - ' -all'
+      - ' /priv'
+      - ' -priv'
+      - ' /groups'
+      - ' -groups'
+  # Account changes are a different behaviour from listing accounts
+  filter_net_changes:
+    Image|endswith:
+      - '\net.exe'
+      - '\net1.exe'
+    CommandLine|contains:
+      - ' /add'
+      - ' /del'
+      - ' /active'
+  # net.exe starts net1.exe to do the work, so drop the second event
+  filter_net1_child:
+    Image|endswith: '\net1.exe'
+    ParentImage|endswith: '\net.exe'
+  condition: 1 of selection_* and not 1 of filter_*
+falsepositives:
+  - Administrators and help desk staff checking accounts
+  - Logon scripts and inventory tools that list local groups
+level: low

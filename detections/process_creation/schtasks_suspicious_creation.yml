@@ -1,0 +1,43 @@
+title: Scheduled Task Created With Suspicious Command
+id: f07b1e06-ab25-45e1-b480-d3ebb6d49019
+status: experimental
+description: |
+  Detects schtasks.exe creating a task whose command uses a script interpreter or other commonly
+  abused Windows binary, or runs from a folder that normal users can write to.
+references:
+  - https://attack.mitre.org/techniques/T1053/005/
+author: Anuhya Nemalikonda
+date: 2026-12-17
+tags:
+  - attack.execution
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1053.005
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_create:
+    Image|endswith: '\schtasks.exe'
+    CommandLine|contains:
+      - ' /create'
+      - ' -create'
+  selection_payload:
+    CommandLine|contains:
+      - 'powershell'
+      - 'pwsh'
+      - 'cmd.exe'
+      - 'cmd /c'
+      - 'mshta'
+      - 'wscript'
+      - 'cscript'
+      - 'rundll32'
+      - 'regsvr32'
+      - '\Users\Public\'
+      - '\AppData\Local\Temp\'
+      - '\AppData\Roaming\'
+      - '\Windows\Temp\'
+  condition: all of selection_*
+falsepositives:
+  - Administrators or software installers that schedule maintenance scripts
+level: medium

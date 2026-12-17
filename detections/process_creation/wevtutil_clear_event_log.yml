@@ -1,0 +1,28 @@
+title: Windows Event Log Cleared With Wevtutil
+id: 7cc1a397-dea8-48b2-a0ba-bdd4b571f717
+status: experimental
+description: |
+  Detects wevtutil.exe used to clear an event log. Attackers clear logs to remove evidence of
+  their activity.
+references:
+  - https://attack.mitre.org/techniques/T1685/005/
+author: Anuhya Nemalikonda
+date: 2026-12-17
+tags:
+  - attack.defense-impairment
+  - attack.t1685.005
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|endswith: '\wevtutil.exe'
+  # cl is the short form of clear-log
+  selection_clear:
+    CommandLine|contains:
+      - ' cl '
+      - ' clear-log '
+  condition: all of selection_*
+falsepositives:
+  - Administrators clearing logs during maintenance or when preparing a system image
+level: high
