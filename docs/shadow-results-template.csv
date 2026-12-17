@@ -1,0 +1,13 @@
+rule,hits,false_positives,cause,tuning_change,hits_after_tuning
+powershell_encoded_command,,,,,
+lsass_memory_dump,,,,,
+schtasks_suspicious_creation,,,,,
+account_discovery_net_whoami,,,,,
+wevtutil_clear_event_log,,,,,
+certutil_download,,,,,
+rundll32_suspicious_execution,,,,,
+mshta_suspicious_execution,,,,,
+sc_suspicious_service_creation,,,,,
+registry_run_key_suspicious_value,,,,,
+bitsadmin_transfer,,,,,
+sc_remote_service_execution,,,,,
